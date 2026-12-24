@@ -1,5 +1,5 @@
 # app/crud/item.py
-from http.client import HTTPException
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from app.models.item_personalizado import ItemPersonalizado
 from datetime import datetime
@@ -27,4 +27,4 @@ def create_item_personalizado(db: Session, cliente_id: int | None, modelo_catalo
         return item
     except Exception as e:
         db.rollback()
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="No se pudo guardar la cotización") from e

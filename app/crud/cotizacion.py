@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from app.models.cotizacion import Cotizacion
 from app.models.pedido import Pedido
-from http.client import HTTPException
+from fastapi import HTTPException
 
 def create_cotizacion(db: Session, cotizacion: dict):
     """Crea y persiste una nueva cotización en la DB."""
@@ -13,7 +13,7 @@ def create_cotizacion(db: Session, cotizacion: dict):
         return db_cotizacion
     except Exception as e:
         db.rollback()
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="No se pudo guardar la cotización") from e
     
 
 def get_all_cotizaciones(db: Session):
