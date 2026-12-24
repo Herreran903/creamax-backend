@@ -106,7 +106,7 @@ def create_custom_quote(payload: CustomCreateRequest, db: Session = Depends(get_
         modelo_catalogo_id=None,
         nombre_personalizado=payload.nombre_personalizado,
         parametros=payload.parametros.dict(),
-        color=payload.parametros.color,
+        color=", ".join(payload.parametros.color or []) or None,
         logo_url=None,
         model_url=(str(payload.modelo.model_url) if payload.modelo and getattr(payload.modelo, "model_url", None) else None)
     )
